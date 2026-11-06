@@ -104,7 +104,7 @@ def paste_names(selection):
     for obj, new_name in zip(selection, clipboard_contents):
         obj.name = new_name
 
-    message(f'Renamed {len(clipboard_contents)} item{plural_s(clipboard_contents)}.')
+    message(f'Renamed {len(selection)} item{plural_s(selection)}.')
     message('Done!')
 
 
