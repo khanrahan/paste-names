@@ -2,13 +2,13 @@
 Script Name: Paste Names
 Written by: Kieran Hanrahan
 
-Script Version: 1.0.0
+Script Version: 1.0.1
 Flame Version: 2025
 
 URL: http://github.com/khanrahan/paste-names
 
 Creation Date: 07.20.26
-Update Date: 07.20.26
+Update Date: 12.19.26
 
 Description:
 
@@ -45,7 +45,7 @@ import flame
 from PySide6 import QtWidgets
 
 TITLE = 'Paste Names'
-VERSION_INFO = (1, 0, 0)
+VERSION_INFO = (1, 0, 1)
 VERSION = '.'.join(str(num) for num in VERSION_INFO)
 TITLE_VERSION = f'{TITLE} v{VERSION}'
 MESSAGE_PREFIX = '[PYTHON]'
