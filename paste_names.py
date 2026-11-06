@@ -87,9 +87,10 @@ def paste_names(selection):
     clipboard_contents = get_clipboard_contents()
     if len(clipboard_contents) < len(selection):
         error_message = (
-            f'There are {len(selection)} item{plural_s(clipboard_contents)} selected '
-            f'and the  clipboard contains {len(clipboard_contents)} lines.  '
-           'Not enough lines on the clipboard to rename all selected items.'
+            f'{len(selection)} item{plural_s(selection)} selected and the '
+            f'clipboard contains {len(clipboard_contents)} '
+            f'line{plural_s(clipboard_contents)}.  '
+            'Not enough lines on the clipboard to rename all selected items.'
         )
         flame.messages.show_in_dialog(
                 title=TITLE,
@@ -97,7 +98,7 @@ def paste_names(selection):
                 type='error',
                 buttons=['Ok'],
         )
-        message('Too few lines on the cliboard.')
+        message('Too few lines on the clipboard.')
         message('Cancelled!')
         return
 
