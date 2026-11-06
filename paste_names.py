@@ -45,38 +45,25 @@ VERSION = '.'.join(str(num) for num in VERSION_INFO)
 TITLE_VERSION = f'{TITLE} v{VERSION}'
 MESSAGE_PREFIX = '[PYTHON]'
 
-MEDIA_PANEL_OBJECTS = (
-        flame.PyClip,
-        flame.PySequence,
-)
-
 
 def message(string):
     """Print message to shell window and append global MESSAGE_PREFIX."""
-    print(' '.join([MESSAGE_PREFIX, string]))
+    print(MESSAGE_PREFIX, string)
 
 
 def get_clipboard_contents():
-    """Get non-empty clipboard lines.
-
-    Returns an empty list if no Qt application instance is available.
-    """
-    qt_app_instance = QtWidgets.QApplication.instance()
-    if qt_app_instance is None:
-        return []
-    clipboard = qt_app_instance.clipboard().text()
+    """Get non-empty clipboard lines."""
+    clipboard = QtWidgets.QApplication.clipboard().text()
     return [line for line in clipboard.splitlines() if line.strip()]
 
 
 def plural_s(item):
-    """Examine an item's length and return an 's' if necessary.
+    """Return an 's' if item length is not 1.
 
     Used to add a trailing s to a name in an fstring if it should be plural.
     Zero or multiple will return a trailing s.
-
-    https://stackoverflow.com/questions/21872366/plural-string-formatting
     """
-    return f'{"s"[:len(item) ^ 1]}'
+    return '' if len(item) == 1 else 's'
 
 
 def paste_names(selection):
@@ -109,14 +96,14 @@ def paste_names(selection):
     message('Done!')
 
 
-def scope_selection(selection, objects):
-    """Test if the selection only contains the specified objects."""
-    return all(isinstance(item, objects) for item in selection)
+def scope_selection_media_panel(selection):
+    """Determine if selection is only PyClip or PySequence objects."""
+    valid_objects = (
+        flame.PyClip,
+        flame.PySequence,
+    )
 
-
-def scope_media_panel_objects(selection):
-    """Filter for media panel objects."""
-    return scope_selection(selection, MEDIA_PANEL_OBJECTS)
+    return all(isinstance(item, valid_objects) for item in selection)
 
 
 def get_media_panel_custom_ui_actions():
@@ -124,7 +111,7 @@ def get_media_panel_custom_ui_actions():
     menu_name = 'Paste...'
     action = {
         'name': TITLE,
-        'isVisible': scope_media_panel_objects,
+        'isVisible': scope_selection_media_panel,
         'execute': paste_names,
         'minimumVersion': '2025.0.0.0'
     }
