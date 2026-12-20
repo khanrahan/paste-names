@@ -17,20 +17,25 @@ All of the selected clips will be renamed to the names on the clipboard, in orde
 Hopefully, saving more than a few clicks and keystrokes.
 
 ## Compatibility
-|Release Version|Flame Version|
+|Script Version|Flame Version|
 |---|---|
-|v1.X.X|Flame 2025 and up|
+|v1.X.X|Flame 2025 and newer|
 
 ## Installation
+Download the latest release from [Github](https://github.com/khanrahan/paste-names/releases).
+
+Extract the zip and copy the `paste-names-#.#.#/` folder to the appropriate location below:
 
 ### Flame 2025 and newer
-To make available to all users on the workstation, copy `paste_names.py` to `/opt/Autodesk/shared/python/`
+To make available to all users on the workstation, copy the folder to `/opt/Autodesk/shared/python/`
 
-For specific users, copy `paste_names.py` to the appropriate path below...
+For specific users, copy the folder to the appropriate path below...
 |Platform|Path|
 |---|---|
 |Linux|`/home/<user_name>/flame/python/`|
 |Mac|`/Users/<user_name>/Library/Preferences/Autodesk/flame/python/`|
+
+**Upgrading from an earlier release?** Delete the old single `paste_names.py` from your python folder first.  Otherwise Flame loads both copies and the menu item shows up twice.
 
 ### Last Step
 Finally, inside of Flame, go to Flame (fish) menu `>` Python `>` Rescan Python Hooks
